@@ -2,7 +2,7 @@
 const API=(window.APP_CONFIG||{}).API||"",$=id=>document.getElementById(id);
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BR=["Fashion & Lifestyle","Furniture & Home Decor","Packaging","Jewelry & Aeccessories","Craft","Cosmetics","Others"];
+const BR=["Fashion & Lifestyle","Furniture & Home Decor","Packaging","Jewelry & Acccessories","Craft","Cosmetics","Others"];
 const REG=["เหนือ","ตะวันออกเฉียงเหนือ","กลาง","ตะวันออก","ตะวันตก","ใต้"];
 const GG={"ไม้ไผ่และหวาย":["ไผ่","หวาย"],"เส้นใยจากพืช":["กก","กระจูด","ผักตบชวา","ฟางข้าว","กัญชง","ปอสา","กล้วย"],"เศษเหลือทางการเกษตร":["มะพร้าว","สับปะรด","ข้าวโพด","ทุเรียน","มังคุด","หมาก","กาแฟ"]};
 const pal=n=>{const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return[`hsl(${h} 55% 72%)`,`hsl(${h} 45% 42%)`,`hsl(${(h+30)%360} 60% 85%)`]};
