@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ฐานข้อมูลวัสดุธรรมชาติ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 <style>
@@ -13,7 +13,7 @@
 #hq{position:absolute;left:11%;width:30.5%;top:43%;height:6.7%;border:0;border-radius:999px;background:transparent;font:clamp(10px,1.4vw,20px) "Noto Sans Thai",sans-serif;color:#1d2b26;padding:0 1%;line-height:normal;outline:none}
 #hq::placeholder{color:transparent}#hq:focus,#hq:not(:placeholder-shown){background:#fff}#hq:focus::placeholder{color:#8a948f}
 #hgo{position:absolute;left:41.5%;width:8.1%;top:43%;height:6.7%;background:none;border:0;border-radius:999px;cursor:pointer}
-.hero{overflow:hidden;padding-top:24px;background:radial-gradient(ellipse at 50% 30%,var(--card),var(--bg) 70%)}
+.hero{overflow:hidden;padding-top:24px}
 #stage{position:relative;max-width:1100px;margin:0 auto;touch-action:pan-y;user-select:none;height:460px}
 .it{position:absolute;bottom:0;width:170px;height:100%;transform:translateX(-50%);transition:left .6s cubic-bezier(.3,.8,.3,1),opacity .5s;cursor:pointer}.it.h{opacity:0;pointer-events:none}
 .it .orb{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(60px + var(--m,60px));transition:width .6s cubic-bezier(.3,.8,.3,1),height .6s cubic-bezier(.3,.8,.3,1),bottom .6s cubic-bezier(.3,.8,.3,1)}
@@ -23,8 +23,8 @@
 .ar{position:absolute;bottom:16px;border:none;background:none;font-size:1.6rem;color:var(--ink);cursor:pointer;padding:6px 10px}
 .hint{text-align:center;color:var(--mute);font-size:.85rem;padding:0 0 14px}
 .mapgrid{display:grid;grid-template-columns:1fr minmax(230px,330px) 1fr;gap:20px;align-items:center}.col{display:grid;gap:14px}
-.rc{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
-.rc h3{margin:0 0 4px}.rc p{margin:8px 0;color:var(--mute);font-size:.9rem}.rc .go{font-weight:600;text-decoration:underline}.rc.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.rc{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.rc h3{margin:0 0 4px}.rc p{margin:8px 0;color:var(--mute);font-size:.9rem}.rc .go{font-weight:600;text-decoration:underline}.rc.on{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
 .mp svg{width:100%;max-height:620px;display:block}
 .rg path{fill:var(--land);stroke:var(--edge);stroke-width:1;transition:fill .2s;cursor:pointer}.rg.on path{fill:var(--green)}
 .rg text{font-size:17px;font-weight:700;text-anchor:middle;pointer-events:none;fill:var(--ink)}.rg.on text{fill:var(--on)}
@@ -33,10 +33,10 @@
 @media(max-width:700px){
  #hq,#hgo{display:none}
  .ms{display:block;padding:12px 14px 0;background:#fbf6ea}.ms form{display:flex;gap:8px}
- .ms input{flex:1;min-width:0;font:inherit;padding:12px 16px;border:1px solid #d9d2bf;border-radius:999px;background:#fff;color:#1d2b26}
- .ms button{font:inherit;border:0;background:var(--green);color:var(--on);border-radius:999px;padding:0 20px;cursor:pointer}
+ .ms input{flex:1;min-width:0;font:inherit;padding:12px 16px;border:1px solid #d9d2bf;border-radius:3px;background:#fff;color:#1d2b26}
+ .ms button{font:inherit;border:0;background:var(--green);color:var(--on);border-radius:3px;padding:0 20px;cursor:pointer}
  .mpills{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 14px;background:#fbf6ea;scrollbar-width:none}
- .mpills a{flex:none;background:#fff;border:1px solid #d9d2bf;border-radius:999px;padding:7px 14px;color:#1d2b26;text-decoration:none;font-size:.88rem}
+ .mpills a{flex:none;background:#fff;border:1px solid #d9d2bf;border-radius:3px;padding:7px 14px;color:#1d2b26;text-decoration:none;font-size:.88rem}
 }
 footer{color:var(--mute);font-size:.8rem;text-align:center;padding:30px 0 40px}
 </style>
@@ -96,7 +96,7 @@ function carousel(M){
 /* ---- อันดับจังหวัด ---- */
 function rank(R,quick){
  const k=metric,a=R.ranking.slice().sort((x,y)=>y[k]-x[k]||x.p.localeCompare(y.p,"th")).filter(x=>x[k]>0).slice(0,10),max=a.length?a[0][k]:1;
- mount($("rank"),a.length?a.map((x,i)=>`<a class="rk rv" href="all.html?p=${encodeURIComponent(x.p)}" style="--w:${Math.max(3,x[k]/max*100)}%;--d:${i*.08}s"><span class="n" style="background:${COLS[i]}">${i+1}</span><span class="nm">${esc(x.p)}<small>ภาค${esc(x.r)}</small></span><span class="bar"><i style="background:${COLS[i]}"></i></span><span class="v" data-count="${x[k]}">0</span></a>`).join(""):`<p class="mute center">ยังไม่มีข้อมูลสำหรับจัดอันดับ</p>`,quick);
+ mount($("rank"),a.length?a.map((x,i)=>`<a class="rk rv" href="all.html?p=${encodeURIComponent(x.p)}" style="--w:${Math.max(3,x[k]/max*100)}%;--d:${i*.08}s"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(x.p)}<small>ภาค${esc(x.r)}</small></span><span class="bar"><i></i></span><span class="v" data-count="${x[k]}">0</span></a>`).join(""):`<p class="mute center">ยังไม่มีข้อมูลสำหรับจัดอันดับ</p>`,quick);
 }
 $("seg").onclick=e=>{const b=e.target.closest("button");if(!b||!LR)return;metric=b.dataset.k;$("seg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));rank(LR,false)};
 /* ---- แผนที่ภาค (โหลดเมื่อเลื่อนใกล้ถึง) ---- */

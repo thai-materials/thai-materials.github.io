@@ -2,7 +2,7 @@
 const API=(window.APP_CONFIG||{}).API||"",$=id=>document.getElementById(id);
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BR=["Fashion & Lifestyle","Furniture & Home Decor","Packaging","Jewelry & Acccessories","Craft","Cosmetics","Others"];
+const BR=["Fashion & Lifestyle","Furniture & Home Decor","Packaging","Jewelry & Aeccessories","Craft","Cosmetics","Others"];
 const REG=["เหนือ","ตะวันออกเฉียงเหนือ","กลาง","ตะวันออก","ตะวันตก","ใต้"];
 const GG={"ไม้ไผ่และหวาย":["ไผ่","หวาย"],"เส้นใยจากพืช":["กก","กระจูด","ผักตบชวา","ฟางข้าว","กัญชง","ปอสา","กล้วย"],"เศษเหลือทางการเกษตร":["มะพร้าว","สับปะรด","ข้าวโพด","ทุเรียน","มังคุด","หมาก","กาแฟ"]};
 const pal=n=>{const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return[`hsl(${h} 55% 72%)`,`hsl(${h} 45% 42%)`,`hsl(${(h+30)%360} 60% 85%)`]};
@@ -13,11 +13,12 @@ const cov=f=>"images/cover/"+encodeURIComponent(f).replace(/'/g,"%27");
 const colorOf=m=>COL[m.name]||pal(m.name);
 const bgOf=m=>{const c=colorOf(m);return m.cover?`url('${cov(m.cover)}') center/cover no-repeat`:`conic-gradient(from 20deg,${c[0]},${c[1]},${c[2]},${c[1]},${c[0]})`};
 function prep(R){R.materials.forEach(m=>{m.br=BR.filter(b=>Object.keys(R.branches||{}).some(k=>key(k)==key(b)&&R.branches[k].includes(m.name)));m.g=gOf(m)});return R}
-const tel=c=>esc(c).replace(/(\+?\d[\d\s\-]{7,}\d)/g,m=>`<a class="tel" href="tel:${m.replace(/[^\d+]/g,"")}">📞&nbsp;${m.trim().replace(/[ ]/g,"&nbsp;")}</a>`);
+const IC_TEL='<svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
+const tel=c=>esc(c).replace(/(\+?\d[\d\s\-]{7,}\d)/g,m=>`<a class="tel" href="tel:${m.replace(/[^\d+]/g,"")}">${IC_TEL}${m.trim().replace(/[ ]/g,"&nbsp;")}</a>`);
 function cardHtml(m){
  const c=colorOf(m),bg=m.cover?`url('${cov(m.cover)}')`:`linear-gradient(135deg,${c[0]},${c[1]})`;
- const sub=m.has?(m.nv?`${m.nv} สายพันธุ์ · ${m.ns} แหล่ง`:`${m.np} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล",br=m.br||[];
- return `<a class="card${m.has?"":" soon"}" href="material.html?m=${encodeURIComponent(m.name)}"><div class="ph" style="--bg2:${bg}"></div><div class="bd"><h3>${esc(m.name)}</h3><div class="meta">${esc(m.g||gOf(m))} · ${sub}</div>${br.slice(0,2).map(b=>`<span class="tag">${esc(b)}</span>`).join("")}${br.length>2?`<span class="tag">+${br.length-2}</span>`:""}</div></a>`}
+ const d=m.has?(m.nv?`${m.nv} สายพันธุ์ · ${m.ns} แหล่งชุมชน`:`${m.np} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล";
+ return `<a class="card${m.has?"":" soon"}" href="material.html?m=${encodeURIComponent(m.name)}"><div class="ph" style="--bg2:${bg}"></div><div class="bd"><h3>${esc(m.name)}</h3><div class="meta">${esc(m.g||gOf(m))}</div><div class="data">${d}</div></div></a>`}
 /* โหลดข้อมูล: ถ้ามีของเก่าในเครื่องแสดงทันที แล้วดึงของใหม่มาอัปเดตเบื้องหลัง */
 async function swr(q,cb){
  const k="mdb3:"+q;let c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}

@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>วัสดุ — ฐานข้อมูลวัสดุธรรมชาติ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 <style>
-.bnrw{margin-top:16px;border-radius:22px;overflow:hidden;background:var(--chip)}
+.bnrw{margin-top:16px;border-radius:4px;overflow:hidden;background:var(--chip)}
 .bnr{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;object-position:center}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 26px;margin:-46px 18px 0;position:relative;box-shadow:0 14px 34px -18px rgba(0,0,0,.35);display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 26px;margin:-40px 18px 0;position:relative;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .tcard small{color:var(--mute)}.tcard h1{font-size:clamp(2rem,5vw,3rem);margin:2px 0 6px;line-height:1.15}.tcard p{margin:0;color:var(--mute);max-width:640px}
-.vcount{background:var(--chip);border-radius:16px;padding:10px 20px;text-align:center;line-height:1.25;min-width:120px}.vcount b{display:block;font-size:1.7rem}.vcount span{font-size:.8rem;color:var(--mute)}
+.vcount{border:1px solid var(--line);border-radius:4px;padding:10px 20px;text-align:center;line-height:1.25;min-width:120px}.vcount b{display:block;font-size:1.7rem}.vcount span{font-size:.8rem;color:var(--mute)}
 .hero2 .vcount{background:rgba(255,255,255,.14)}.hero2 .vcount span{color:#fff;opacity:.85}
-.hero2{background:linear-gradient(110deg,#183f34,#2f6a55);color:#fff}
+.hero2{background:#1f4a3d;color:#fff}
 .hg{display:grid;grid-template-columns:1fr minmax(260px,400px);gap:28px;align-items:center;padding-top:30px;padding-bottom:30px}
 .hero2 small{opacity:.8}.hero2 h1{font-size:clamp(2.4rem,6vw,4rem);margin:4px 0 10px;line-height:1.1}.hero2 p{margin:0 0 14px;max-width:560px;opacity:.95;font-size:1.05rem}
-.hi{aspect-ratio:4/3;border-radius:24px;background:var(--bg2) center/cover;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);display:grid;place-items:center}
+.hi{aspect-ratio:4/3;border-radius:4px;background:var(--bg2) center/cover;display:grid;place-items:center}
 .hi .orb{--s:150px}
 .hero2 button.sm{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
-.bps{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
-.bp{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 12px;text-decoration:none;color:var(--ink)}
-.bp:hover{border-color:var(--green)}.bp i{font-style:normal;font-size:1.4rem}.bp b{display:block;font-size:.9rem;line-height:1.2}.bp small{color:var(--mute);font-size:.72rem}
-.row2{display:grid;grid-template-columns:minmax(260px,.9fr) 1.5fr;gap:18px;margin-top:18px}
-.pnl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.bps{display:flex;gap:8px 26px;flex-wrap:wrap;margin:20px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bp{display:flex;gap:9px;align-items:center;text-decoration:none;color:var(--ink)}
+.bp:hover b{text-decoration:underline}.bp i{width:11px;height:11px;flex:none;background:var(--sw,#999)}.bp b{display:block;font-size:.9rem;line-height:1.25}.bp small{color:var(--mute);font-size:.72rem}
+.row2{display:grid;grid-template-columns:minmax(260px,.9fr) 1.5fr;gap:18px;margin-top:18px;align-items:start}
+.pnl{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px}
 .pnl h2{margin:0 0 12px;font-size:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pnl h2 a,.pnl h2 button{font:inherit;font-size:.85rem;font-weight:400;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
 ul.ck{list-style:none;margin:0;padding:0}ul.ck li{display:flex;gap:10px;margin:0 0 10px}
@@ -34,11 +34,14 @@ ul.ck li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%
 .vt .vp{display:block;flex:none;width:100%;height:104px;border-radius:14px 14px 0 0;background-color:var(--c1,var(--chip));background-image:var(--bg2);background-size:cover;background-position:center;margin-bottom:8px}
 .vt span{display:block;padding:0 6px}.vt.on{border-color:var(--green);background:var(--card)}
 .arr{position:absolute;top:44px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1.1rem;z-index:2}
-.vchips{display:flex;flex-wrap:wrap;gap:8px}.vc{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}.vc.on{background:var(--green);color:var(--on);border-color:var(--green)}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}.vc{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:3px;padding:7px 16px;cursor:pointer}.vc.on{background:var(--green);color:var(--on);border-color:var(--green)}
+.pimgs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}.pimgs img{max-width:100%;max-height:600px;width:auto;height:auto;border-radius:14px;cursor:zoom-in;background:var(--chip)}
+dialog#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}dialog#lb::backdrop{background:rgba(0,0,0,.75)}#lbi{display:block;max-width:96vw;max-height:94vh;border-radius:12px}
 .tags2{display:flex;flex-wrap:wrap;gap:8px}.tags2 .tag{margin:0;padding:6px 14px;font-size:.9rem}
 .mm svg{width:100%;max-height:300px;display:block}.mm path{fill:var(--chip);stroke:var(--edge);stroke-width:1}.mm .hit path{fill:#7fc785}
 .row2.one{grid-template-columns:1fr}
-.mini{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:start}
+.stk{display:grid;gap:18px}
+.mini{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:start}
 .pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
 .pgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
 @media(max-width:800px){.hg,.row2{grid-template-columns:1fr}}
@@ -48,12 +51,16 @@ ul.ck li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%
 <body>
 <nav class="nav"><a class="brand" href="./">ฐานข้อมูลวัสดุธรรมชาติ</a><a href="all.html">← วัสดุทั้งหมด</a></nav>
 <main id="app"><div class="wrap"><p class="mute" style="margin-top:30px">กำลังโหลดข้อมูล...</p></div></main>
+<dialog id="lb"><img id="lbi" alt=""></dialog>
 <script src="common.js"></script>
 <script>
 const name=new URLSearchParams(location.search).get("m")||"";
-const BE={fashi:["👕","เครื่องแต่งกายและไลฟ์สไตล์"],furni:["🪑","เฟอร์นิเจอร์และของตกแต่งบ้าน"],packa:["📦","บรรจุภัณฑ์"],jewel:["💎","เครื่องประดับและแอคเซสซอรี"],craft:["🧺","งานหัตถกรรม"],cosme:["💄","เครื่องสำอาง"],other:["♻️","อื่นๆ"]};
+const BE={fashi:["#4a6572","เครื่องแต่งกายและไลฟ์สไตล์"],furni:["#7f7a3a","เฟอร์นิเจอร์และของตกแต่งบ้าน"],packa:["#7d9360","บรรจุภัณฑ์"],jewel:["#8e6f99","เครื่องประดับและแอคเซสซอรี"],craft:["#b07d45","งานหัตถกรรม"],cosme:["#b97b83","เครื่องสำอาง"],other:["#5b7f90","อื่นๆ"]};
 const u=f=>encodeURIComponent(f).replace(/'/g,"%27");
 let M=null,D=null,sel=-1,all=false,shown=false,HERO_FB="";
+function imgGone(el){el.remove();const w=$("pimgs");if(w&&!w.querySelector("img"))w.remove();const p=$("pprod");if(p&&!p.querySelector("img,.tags2"))p.remove()}
+function zoomImg(src){$("lbi").src=src;$("lb").showModal()}
+$("lb").onclick=()=>$("lb").close();
 let VC=null;
 function showCount(){const w=$("vcw");if(w&&VC!==null){w.hidden=false;$("vc").textContent=VC}}
 function swapHero(){const b=$("heroBox");if(b&&HERO_FB){b.innerHTML=HERO_FB;showCount()}}
@@ -84,11 +91,16 @@ function render(d){
  const bsrc=M.cover?`images/banner/${u(M.cover)}`:"";
  const nb=`<div class="wrap"><div class="bnrw"><img class="bnr" src="${bsrc}" alt="" fetchpriority="high" onerror="swapHero()"></div><div class="tcard"><div><small>ฐานข้อมูลวัสดุธรรมชาติ · ${esc(gOf(M))}</small><h1>${esc(M.name)}</h1><p>${esc(sum||"กำลังรวบรวมข้อมูลวัสดุนี้")}</p></div><div class="vcount" id="vcw" hidden><b id="vc">…</b><span>ครั้งที่เข้าชมหน้านี้</span></div></div></div>`;
  let h=`<div id="heroBox">${bsrc?nb:fb}</div><div class="wrap">`;
- if(brs.length)h+=`<div class="bps">${brs.map(b=>{const k=key(b),i=BE[k]||["🌿",""];return `<a class="bp" href="all.html?b=${encodeURIComponent(BR.find(x=>key(x)==k)||b)}"><i>${i[0]}</i><span><b>${esc(b)}</b><small>${i[1]}</small></span></a>`}).join("")}</div>`;
+ if(brs.length)h+=`<div class="bps">${brs.map(b=>{const k=key(b),i=BE[k]||["#888",""];return `<a class="bp" href="all.html?b=${encodeURIComponent(BR.find(x=>key(x)==k)||b)}"><i style="--sw:${i[0]}"></i><span><b>${esc(b)}</b><small>${i[1]}</small></span></a>`}).join("")}</div>`;
  const showV=M.varieties.length>1;
- if(M.hl.length||showV)h+=`<div class="row2${M.hl.length&&showV?"":" one"}">${M.hl.length?`<div class="pnl"><h2>คุณสมบัติของ${esc(M.name)}</h2><ul class="ck">${M.hl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${showV?`<div class="pnl"><h2>สายพันธุ์${esc(M.name)} <span class="meta" style="font-weight:400">คลิกเพื่อกรองแหล่งชุมชน</span></h2><div class="vchips" id="vrow"></div></div>`:""}</div>`;
- h+=`<div class="pnl" style="margin-top:18px"><h2>จังหวัดที่พบวัตถุดิบ</h2>${M.provinces.length?`<div class="mini"><div class="mm" id="mm"></div><div class="tags2">${M.provinces.map(p=>`<a class="tag" href="all.html?p=${encodeURIComponent(p)}">${esc(p)}</a>`).join("")}</div></div>`:`<p class="mute">กำลังรวบรวมข้อมูล</p>`}</div><div class="pnl" style="margin-top:18px"><h2 id="srcT">แหล่งชุมชน/วัตถุดิบที่สำคัญ</h2><div id="src"></div></div>`;
- if(M.products.length||(M.images&&M.images.length))h+=`<div class="pnl" style="margin-top:18px"><h2>ตัวอย่างผลิตภัณฑ์จาก${esc(M.name)}</h2>${M.images&&M.images.length?`<div class="pgal">${M.images.map(i=>`<img src="images/${encodeURI(i)}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div>`:""}<div class="tags2">${M.products.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}</div></div>`;
+ const propP=M.hl.length?`<div class="pnl"><h2>คุณสมบัติของ${esc(M.name)}</h2><ul class="ck">${M.hl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+ const varP=showV?`<div class="pnl"><h2>สายพันธุ์${esc(M.name)} <span class="meta" style="font-weight:400">คลิกเพื่อกรองแหล่งชุมชน</span></h2><div class="vchips" id="vrow"></div></div>`:"";
+ const provP=`<div class="pnl"><h2>จังหวัดที่พบวัตถุดิบ</h2>${M.provinces.length?`<div class="mini"><div class="mm" id="mm"></div><div class="tags2">${M.provinces.map(p=>`<a class="tag" href="all.html?p=${encodeURIComponent(p)}">${esc(p)}</a>`).join("")}</div></div>`:`<p class="mute">กำลังรวบรวมข้อมูล</p>`}</div>`;
+ if(propP)h+=`<div class="row2"><div>${propP}</div><div class="stk">${varP}${provP}</div></div>`;
+ else h+=`<div class="stk" style="margin-top:18px">${varP}${provP}</div>`;
+ h+=`<div class="pnl" style="margin-top:18px"><h2 id="srcT">แหล่งชุมชน/วัตถุดิบที่สำคัญ</h2><div id="src"></div></div>`;
+ const pf=(M.images&&M.images.length)?M.images:(M.cover?[M.cover]:[]);
+ if(M.products.length||pf.length)h+=`<div class="pnl" id="pprod" style="margin-top:18px"><h2>ตัวอย่างผลิตภัณฑ์จาก${esc(M.name)}</h2>${pf.length?`<div class="pimgs" id="pimgs">${pf.map(i=>`<img src="images/products/${u(i)}" alt="ตัวอย่างผลิตภัณฑ์จาก${esc(M.name)}" loading="lazy" onerror="imgGone(this)" onclick="zoomImg(this.src)">`).join("")}</div>`:""}${M.products.length?`<div class="tags2">${M.products.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}</div>`:""}</div>`;
  if(rel.length)h+=`<div class="pnl" style="margin:18px 0"><h2>วัสดุอื่นในสาขาเดียวกัน</h2><div class="tags2">${rel.map(x=>`<a class="tag" href="material.html?m=${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div></div>`;
  $("app").innerHTML=h+"</div>";
  if($("vrow"))$("vrow").onclick=e=>{const b=e.target.closest(".vc");if(!b)return;sel=+b.dataset.i;all=false;renderVar()};
